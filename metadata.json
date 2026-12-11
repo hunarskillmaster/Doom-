@@ -1,0 +1,8 @@
+{
+  "name": "DOOM",
+  "description": "Avengers: Doomsday interactive 3D Incursion Hub featuring the mechanical Doomsday Clock, Latverian sanctuary world, tactical multiverse roster, and JARVIS-9 intelligence console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

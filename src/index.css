@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --doom-canvas: #080a0c;
+    --doom-panel: #0e1216;
+    --doom-elevated: #151b21;
+    --doom-border: rgba(255, 255, 255, 0.08);
+    --doom-border-strong: rgba(16, 185, 129, 0.4);
+    --doom-emerald: #10b981;
+    --doom-emerald-bright: #34d399;
+    --doom-emerald-deep: #059669;
+    --doom-accent: #10b981;
+    --doom-crimson: #ef4444;
+    --doom-amber: #d97706;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #080a0c;
+    color: #e6ecea;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080a0c;
+  }
+}
+
+.font-display {
+  font-family: "Syne", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Film-grade subtle tactile grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+/* Subtle CRT horizontal scanline overlay for video/transmission monitors */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+}
+
+/* Subtle sci-fi coordinate grid behind glassmorphic panels */
+.doom-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.doom-nebula-bg {
+  background-image:
+    radial-gradient(ellipse 62% 45% at 78% 12%, rgba(16, 185, 129, 0.18), transparent 68%),
+    radial-gradient(ellipse 52% 42% at 14% 58%, rgba(5, 150, 105, 0.14), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 86% 85%, rgba(45, 212, 191, 0.1), transparent 65%);
+}
+
+.doom-perspective-floor {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(780px) rotateX(68deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 92%);
+}
+
+@keyframes doomSlowDrift {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.doom-slow-drift {
+  animation: doomSlowDrift 26s ease-in-out infinite;
+}
+
+@keyframes marvelFlip {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.72;
+  }
+}
+
+.marvel-flip-flash {
+  animation: marvelFlip 0.32s steps(2, end) infinite;
+}
+
+@layer components {
+  /* Architectural smoked-obsidian glassmorphic prop panel (no backdrop-filter over active WebGL canvas) */
+  .studio-panel {
+    background: linear-gradient(
+      155deg,
+      rgba(13, 20, 21, 0.84),
+      rgba(7, 11, 13, 0.82)
+    );
+    border: 1px solid rgba(16, 185, 129, 0.26);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 rgba(16, 185, 129, 0.08),
+      0 18px 42px rgba(0, 0, 0, 0.52);
+  }
+
+  .studio-elevated {
+    background: linear-gradient(
+      155deg,
+      rgba(18, 28, 29, 0.9),
+      rgba(10, 15, 18, 0.88)
+    );
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 14px 32px rgba(0, 0, 0, 0.48);
+  }
+
+  .doom-glass-cell {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 23, 23, 0.82),
+      rgba(7, 11, 13, 0.88)
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  /* 3D spatial depth stage for cards and panels */
+  .spatial-3d-panel {
+    transform-style: preserve-3d;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .spatial-z-pop {
+    transform: translateZ(18px);
+  }
+
+  /* Sharp chamfered panel accent */
+  .chamfer-card {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
+  }
+
+  /* ============================================================================
+     Latverian Emerald Liquid Button System (.btn-liquid-doom)
+     ============================================================================ */
+  .btn-liquid-doom {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #0b1210;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 3px;
+    color: #ecfdf5;
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    isolation: isolate;
+  }
+
+  .btn-liquid-doom::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      110px circle at var(--x, 50%) var(--y, 50%),
+      rgba(236, 253, 245, 0.32),
+      rgba(52, 211, 153, 0.14) 40%,
+      transparent 70%
+    );
+    transition: opacity 200ms ease;
+  }
+
+  .btn-liquid-doom:hover::after,
+  .btn-liquid-doom:focus-visible::after {
+    opacity: 1;
+  }
+
+  .btn-liquid-doom .liquid-wave {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 220%;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(135deg, #059669, #10b981, #34d399);
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    transform: translate(-50%, 105%) rotate(0deg);
+    transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-liquid-doom .liquid-wave-secondary {
+    border-radius: 47% 53% 38% 62% / 55% 39% 61% 45%;
+    opacity: 0.72;
+    transform: translate(-50%, 112%) rotate(38deg);
+    transition: transform 740ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-liquid-doom:hover:not(:disabled) .liquid-wave,
+  .btn-liquid-doom:focus-visible:not(:disabled) .liquid-wave,
+  .btn-liquid-doom[data-active="true"]:not(:disabled) .liquid-wave {
+    transform: translate(-50%, -15%) rotate(145deg);
+  }
+
+  .btn-liquid-doom:hover:not(:disabled) .liquid-wave-secondary,
+  .btn-liquid-doom:focus-visible:not(:disabled) .liquid-wave-secondary,
+  .btn-liquid-doom[data-active="true"]:not(:disabled) .liquid-wave-secondary {
+    transform: translate(-50%, -18%) rotate(210deg);
+  }
+
+  .btn-liquid-doom .btn-liquid-label {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition:
+      color 240ms ease,
+      font-weight 200ms ease;
+  }
+
+  .btn-liquid-doom:hover:not(:disabled),
+  .btn-liquid-doom:focus-visible:not(:disabled),
+  .btn-liquid-doom[data-active="true"]:not(:disabled) {
+    color: #030706;
+    border-color: rgba(52, 211, 153, 0.85);
+  }
+
+  .btn-liquid-doom:hover:not(:disabled) .btn-liquid-label,
+  .btn-liquid-doom:focus-visible:not(:disabled) .btn-liquid-label,
+  .btn-liquid-doom[data-active="true"]:not(:disabled) .btn-liquid-label {
+    color: #030706;
+    font-weight: 600;
+  }
+
+  .btn-liquid-doom:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-liquid-doom:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+/* 3D Card Flip utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Orbital animations for Hero Incursion Radar */
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes doomGlitch {
+  0% {
+    transform: translate(0, 0);
+    filter: contrast(1);
+  }
+  25% {
+    transform: translate(-3px, 1px);
+    filter: contrast(1.25) saturate(1.2);
+  }
+  50% {
+    transform: translate(3px, -1px);
+    filter: hue-rotate(40deg) contrast(1.2);
+  }
+  75% {
+    transform: translate(-2px, 0);
+    filter: contrast(1.1);
+  }
+  100% {
+    transform: translate(0, 0);
+    filter: none;
+  }
+}
+
+@keyframes liquidGlassFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.doom-liquid-glass {
+  background-image: linear-gradient(
+    118deg,
+    rgba(236, 253, 245, 0.96) 0%,
+    rgba(52, 211, 153, 0.82) 22%,
+    rgba(16, 185, 129, 0.34) 46%,
+    rgba(167, 243, 208, 0.94) 68%,
+    rgba(5, 150, 105, 0.48) 100%
+  );
+  background-size: 230% 230%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(167, 243, 208, 0.52);
+  filter: drop-shadow(0 6px 24px rgba(16, 185, 129, 0.35));
+  animation: liquidGlassFlow 7s ease-in-out infinite;
+}
+
+.comic-portrait {
+  filter: contrast(1.2) saturate(1.16) brightness(0.96);
+}
+
+.comic-ink-vignette {
+  background: radial-gradient(
+    ellipse 74% 72% at 50% 45%,
+    transparent 45%,
+    rgba(4, 7, 9, 0.72) 86%,
+    rgba(2, 4, 6, 0.92) 100%
+  );
+}
+
+.comic-halftone {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.36) 1px, transparent 1.15px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 44s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 32s linear infinite;
+}
+
+.animate-radar-sweep {
+  animation: radarSweep 12s linear infinite;
+}
+
+.doom-glitch-active {
+  animation: doomGlitch 0.36s steps(2, end) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-radar-sweep,
+  .doom-glitch-active,
+  .doom-liquid-glass,
+  .btn-liquid-doom .liquid-wave,
+  .btn-liquid-doom .liquid-wave-secondary {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
