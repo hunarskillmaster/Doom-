@@ -1,5 +1,5 @@
 import {Volume2, VolumeX, X} from 'lucide-react';
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {audioEngine} from '../utils/audioEngine';
 import {LiquidDoomButton} from './LiquidDoomButton';
 
@@ -18,26 +18,29 @@ export function MarvelIntroOverlay({
 }: MarvelIntroOverlayProps) {
   const [secondsLeft, setSecondsLeft] = useState(10);
   const [soundEnabled, setSoundEnabled] = useState(startWithSound);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     if (!open) return;
-    setSecondsLeft(10);
+    let remaining = 10;
+    setSecondsLeft(remaining);
     setSoundEnabled(startWithSound);
 
     const interval = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(interval);
-          onComplete();
-          return 0;
-        }
-        return prev - 1;
-      });
+      remaining -= 1;
+      if (remaining <= 0) {
+        window.clearInterval(interval);
+        setSecondsLeft(0);
+        onCompleteRef.current();
+        return;
+      }
+      setSecondsLeft(remaining);
     }, 1000);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onComplete();
+        onCompleteRef.current();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -46,7 +49,7 @@ export function MarvelIntroOverlay({
       window.clearInterval(interval);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, startWithSound, onComplete]);
+  }, [open, startWithSound]);
 
   if (!open) return null;
 
